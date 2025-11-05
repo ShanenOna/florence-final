@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Florence Flower Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <div class="nav-brand">
+        <span class="logo-icon">🌸</span>
+        <h1>Florence</h1>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← Back to Shop</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<div class="page-container">
+    <h2 class="page-title">Your <span class="highlight">Cart</span></h2>
+    <div id="cart-container"></div>
+    <button id="checkout-btn" style="display: none;">Proceed to Checkout 💳</button>
+</div>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cart-container');
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div class="empty-cart-icon">🛒</div>
+          <h2>Your cart is empty</h2>
+          <p>Add some beautiful flowers to get started!</p>
+          <a href="index.html">Browse Products</a>
+        </div>
+      `;
+      document.getElementById('checkout-btn').style.display = 'none';
+    } else {
+      let total = 0;
+      let tableHTML = '<div class="cart-table"><table><thead><tr><th>Item</th><th>Quantity</th><th>Price</th><th>Subtotal</th></tr></thead><tbody>';
+
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        tableHTML += `
+          <tr>
+            <td class="item-name">${item.name}</td>
+            <td>${item.quantity}</td>
+            <td>₱${item.price.toFixed(2)}</td>
+            <td><strong>₱${subtotal.toFixed(2)}</strong></td>
+          </tr>`;
+      });
+
+      tableHTML += '</tbody></table></div>';
+      container.innerHTML = tableHTML + `
+        <div class="total-section">
+          <span class="total-label">Total Amount:</span>
+          <h3>₱${total.toFixed(2)}</h3>
+        </div>
+      `;
+      document.getElementById('checkout-btn').style.display = 'block';
+    }
+
+    document.getElementById('checkout-btn').onclick = () => {
+      window.location.href = 'checkout.html';
+    };
+</script>
+</body>
+</html>

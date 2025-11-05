@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florence Flower Shop - Fresh Flowers Delivered</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <div class="nav-brand">
+        <span class="logo-icon">🌸</span>
+        <h1>Florence</h1>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <h2>Fresh Flowers<br>Available Everyday</h2>
+        <p class="subtitle">Handpicked blooms delivered fresh to your door. Perfect for every occasion!</p>
+        <a href="#products" class="hero-btn">Shop Now</a>
+    </div>
+</section>
+
+<div class="section-header" id="products">
+    <h2>Latest <span class="highlight">Products</span></h2>
+    <p>Discover our collection of beautiful, fresh flowers</p>
+</div>
+
+<div id="product-list"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(products => {
+        const list = document.getElementById('product-list');
+        products.forEach((p, index) => {
+          const item = document.createElement('div');
+          item.className = 'product';
+
+          // Add discount badge to some products (optional - can be from backend)
+          const discountBadge = index % 3 === 0 ? '<span class="discount-badge">-15%</span>' : '';
+
+          item.innerHTML = `
+            <div class="product-image-wrapper">
+              ${discountBadge}
+              <img src="${p.imageUrl}" alt="${p.name}" />
+            </div>
+            <div class="product-info">
+              <h3>${p.name}</h3>
+              <p class="product-description">${p.description}</p>
+              <div class="product-footer">
+                <div class="price-wrapper">
+                  <span class="price">₱${p.price}</span>
+                  ${index % 3 === 0 ? '<span class="old-price">₱' + Math.round(p.price * 1.18) + '</span>' : ''}
+                </div>
+                <button onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+              </div>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+      });
+
+    function addToCart(id, name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.quantity++;
+      else cart.push({ id, name, price, quantity: 1 });
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      const toast = document.getElementById('toast');
+      toast.innerHTML = '✓ ' + name + ' added to cart!';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+</script>
+</body>
+</html>

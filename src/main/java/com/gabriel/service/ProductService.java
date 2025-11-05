@@ -1,18 +1,10 @@
 package com.gabriel.service;
 
-import com.gabriel.model.Product;
-import com.gabriel.model.ProductCategory;
-
-import java.util.*;
+import com.gabriel.entity.ProductData;
+import java.util.List;
 
 public interface ProductService {
+    List<ProductData> getAllProducts();
 
-    List<Product> getAllProducts();
-    Product[] getAll();
-    Product get(Integer id);
-    Product create(Product product);
-    Product update(Product product);
-    void delete(Integer id);
-    Map<String, List<Product>> getCategoryMappedProducts();
-    List<ProductCategory> listProductCategories();
+    List<ProductData> getProductsByCategory(String slug);
 }

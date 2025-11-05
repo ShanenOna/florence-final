@@ -1,0 +1,8 @@
+<nav>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li th:each="cat : ${categories}">
+            <a th:href="@{'/category/' + ${cat.slug}}" th:text="${cat.name}"></a>
+        </li>
+    </ul>
+</nav>

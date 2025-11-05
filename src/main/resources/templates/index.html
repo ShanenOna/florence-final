@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Florence Flower Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Welcome to Florence 🌸</h1>
+
+<!-- Dynamic Navbar -->
+<nav>
+    <ul>
+        <li><a th:href="@{/}">Home</a></li>
+        <li th:each="cat : ${categories}">
+            <a th:href="@{'/category/' + ${cat.slug}}" th:text="${cat.name}"></a>
+        </li>
+    </ul>
+</nav>
+
+<section>
+    <p>Browse our flower collections below!</p>
+</section>
+</body>
+</html>
